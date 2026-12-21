@@ -1,0 +1,74 @@
+/* Desenho próprio do tema Partitura, além das cores (tokens.css). Vem antes das peças de propósito:
+   o :root dá precedência sobre as regras simples delas, mas os estados (selecionado, certo, errado),
+   com a mesma força e carregados depois, continuam valendo. Não mude a ordem dos <link> no HTML. */
+
+/* ---------- Superfícies: cartões, painéis, campos e menus ----------
+   --paper é redefinida dentro deles para o que se apoia no fundo (casas do braço, contornos de texto
+   sobre as linhas da pauta) acompanhar a cor do cartão. */
+:root :is(
+  .hm-box, .tn-panel, .tl-card, .st-box, .sc-board, .cd-card, .rd-staff, .ea-levels, .ea-stats, .cl-field__input, .cl-seg, .ea-tabs, .tn-stepper, .tools-roots, .tools-type, .tools-chip, .app-menu__list
+) {
+  --paper: var(--surface);
+  --paper-raised: var(--surface-hover);
+  background-color: var(--surface);
+}
+
+/* As linhas deste tema são claras; o contorno de caixas de marcar precisa de mais contraste. */
+:root .cl-check input { border-color: var(--ink-subtle); }
+:root .app-badge { border-color: var(--accent); }
+
+/* ---------- Menu e header ---------- */
+:root .app-nav__link:not([aria-current="page"]) { color: var(--ink-muted); }
+:root .app-nav__link:not([aria-current="page"]):hover { color: var(--ink); }
+
+@media (min-width: 768px) {
+  /* O começo do header (botão do menu e logotipo) continua a coluna do menu lateral. */
+  :root .app-header { grid-template-columns: 232px minmax(0, 1fr) auto; padding-left: 0; }
+  :root .app-header__start {
+    align-self: stretch;
+    margin-bottom: calc(var(--border-hairline) * -1);
+    padding: 0 var(--space-3);
+    background: var(--menu);
+    box-shadow: var(--border-hairline) 0 0 var(--line);
+  }
+  :root .app-header__toggle:hover { background: var(--menu-hover); }
+  :root .app--nav-collapsed .app-header { grid-template-columns: 72px minmax(0, 1fr) auto; }
+  :root .app--nav-collapsed .app-brand { display: none; }
+}
+@media (min-width: 1024px) {
+  :root .app-header { column-gap: var(--space-12); padding-right: var(--space-12); }
+}
+
+/* ---------- Pautas ao lado dos títulos ---------- */
+:root .app-main__head { border-bottom: 0; padding-bottom: 0; }
+
+@media (min-width: 1280px) {
+  :root .app-main__head--staff { position: relative; min-height: 116px; }
+  :root .app-main__head--staff > :is(.title, .meta, .app-main__lead) { max-width: calc(100% - 560px); }
+  :root .app-main__staff { display: block; position: absolute; top: var(--space-4); right: 0; width: 510px; height: auto; }
+}
+.app-main__staff text { fill: var(--ink); font-family: Bravura; font-size: 40px; }
+.app-main__staff line { stroke: var(--ink); stroke-width: 1.3; }
+.app-main__staff rect { fill: var(--ink); }
+.app-main__staff .app-main__staff-lines line { stroke: var(--staff); stroke-width: 1; }
+
+/* Título de seção: cinco linhas até a margem, com barra final */
+:root .rt-section__head > div:first-child { flex: 1; min-width: 0; }
+:root .rt-section__head .heading { display: flex; align-items: center; gap: clamp(var(--space-6), 8vw, 96px); }
+:root .rt-section__head .heading::after {
+  content: "";
+  flex: 1;
+  height: 25px;
+  background:
+    linear-gradient(var(--ink), var(--ink)) right / 5px 100% no-repeat,
+    linear-gradient(var(--ink), var(--ink)) right 7px top / 1px 100% no-repeat,
+    repeating-linear-gradient(to bottom, var(--staff) 0 1px, transparent 1px 6px);
+}
+
+/* ---------- Cartão de ferramenta: ícone solto em cima, texto embaixo, dado em destaque ---------- */
+:root .tl-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto; grid-template-areas: "icon" "body" "foot"; }
+:root .tl-card__icon { justify-content: flex-start; width: auto; height: 40px; border: 0; background: none; }
+:root .tl-card__icon .ph { width: 36px; height: 36px; }
+:root .tl-card__body { padding-right: 0; }
+:root .tl-card__foot { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: var(--space-1); }
+:root .tl-card__foot .meta { color: var(--accent); font-weight: 500; }

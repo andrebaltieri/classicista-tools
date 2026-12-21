@@ -1,0 +1,244 @@
+/* Ícones Phosphor (regular): traço de 1,5px na grade de 24px, pontas retas. */
+.ph { width: 24px; height: 24px; flex: none; display: block; }
+.ph--sm { width: 18px; height: 18px; }
+.ph--xs { width: 14px; height: 14px; }
+.ph--lg { width: 32px; height: 32px; }
+
+/* Button (cl-btn) */
+.cl-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); height: 48px; padding: 0 var(--space-6); border: var(--border-strong) solid var(--line); background: transparent; color: var(--ink); font: 600 14px/20px var(--font-sans); letter-spacing: 0.02em; cursor: pointer; text-decoration: none; white-space: nowrap; }
+.cl-btn:hover { background: var(--paper-sunken); }
+.cl-btn--primary { background: var(--fill-strong); border-color: var(--fill-strong); color: var(--on-fill-strong); }
+.cl-btn--primary:hover { background: var(--ink-muted); border-color: var(--ink-muted); }
+.cl-btn--ghost { border-color: transparent; padding: 0 var(--space-3); text-decoration: underline; text-underline-offset: 4px; }
+.cl-btn--ghost:hover { background: transparent; text-decoration-thickness: 2px; }
+.cl-btn--sm { height: 36px; padding: 0 var(--space-4); font-size: 13px; }
+.cl-btn--ghost.cl-btn--sm { padding: 0 var(--space-3); }
+.cl-btn--lg { height: 56px; }
+.cl-btn--block { display: flex; width: 100%; }
+.cl-btn--icon { width: 48px; padding: 0; }
+.cl-btn--icon.cl-btn--sm { width: 36px; padding: 0; }
+.cl-btn--flush { padding-left: 0; }
+.cl-btn:disabled, .cl-btn[aria-disabled="true"] { background: transparent; border-color: var(--ink-subtle); color: var(--ink-subtle); cursor: not-allowed; }
+.cl-btn--primary:disabled, .cl-btn--primary[aria-disabled="true"] { background: var(--paper-sunken); border-color: var(--paper-sunken); }
+
+/* Botão de alternância (ex.: Seguir → Seguindo): inversão total, como todo estado selecionado */
+.cl-btn[aria-pressed="true"] { background: var(--fill-strong); border-color: var(--fill-strong); color: var(--on-fill-strong); }
+.cl-btn[aria-pressed="true"]:hover { background: var(--ink-muted); border-color: var(--ink-muted); }
+
+/* ToggleButton: o estado ligado só reforça a borda (Curtir, Salvar)… */
+/* …e o primário ligado vira contorno (Concluir aula → Aula concluída) */
+
+/* Botão só de ícone, sem borda (header, ações de linha): o hover troca a superfície. */
+.app-iconbtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 140ms ease-out;
+}
+.app-iconbtn:hover { background: var(--paper-sunken); }
+.app-iconbtn[aria-current="page"], .app-iconbtn[aria-pressed="true"], .app-iconbtn[aria-expanded="true"] { background: var(--fill-strong); color: var(--on-fill-strong); }
+.app-iconbtn--sm { width: 36px; height: 36px; }
+
+/* Contador (notificações): inversão total, algarismos de largura fixa. */
+.app-badge {
+  position: absolute;
+  top: 8px;
+  right: 6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 var(--space-1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: var(--border-hairline) solid var(--paper);
+  font: 600 11px/16px var(--font-sans);
+  font-feature-settings: "tnum" 1;
+}
+
+@media (max-width: 767px) {
+  .app-iconbtn:not(.app-iconbtn--sm) { width: 44px; }
+}
+
+/* Caixa com borda e título (hm-box): colunas laterais, ajustes, listas curtas */
+.hm-box { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-6); border: var(--border-hairline) solid var(--line); min-width: 0; }
+.hm-box--roomy { gap: var(--space-6); }
+.hm-box__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.hm-box__head h2, .hm-box__head h3 { margin: 0; }
+.hm-box > p { margin: 0; }
+
+/* Painel principal de uma ferramenta (tn-panel) */
+.tn-panel { display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-6); border: var(--border-hairline) solid var(--line); min-width: 0; }
+.tn-panel--tight { gap: var(--space-6); }
+.tn-panel__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); }
+
+@media (max-width: 519px) {
+  .tn-panel { padding: var(--space-4); }
+}
+
+/* Trilha de navegação: no topo do miolo de todas as telas do app */
+.app-crumbs { margin-bottom: var(--space-3); }
+.app-crumbs ol { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1) var(--space-2); margin: 0; padding: 0; list-style: none; font: 400 13px/20px var(--font-sans); }
+.app-crumbs li { display: flex; align-items: center; gap: var(--space-2); }
+.app-crumbs a { color: var(--ink-muted); text-decoration: none; transition: color 140ms ease-out; }
+.app-crumbs a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.app-crumbs [aria-current="page"] { color: var(--ink); font-weight: 500; }
+.app-crumbs__sep { width: 14px; height: 14px; color: var(--ink-subtle); }
+
+/* Aviso neutro (sem cor de status: palavra e ícone) */
+.cl-callout { display: flex; gap: var(--space-3); align-items: flex-start; margin: 0; padding: var(--space-4); border: var(--border-hairline) solid var(--line); background: var(--paper-raised); color: var(--ink); }
+.cl-callout > .ph { margin-top: 1px; }
+.cl-callout strong { font-weight: 600; }
+
+/* Checkbox (cl-check) */
+.cl-check { display: flex; align-items: center; gap: var(--space-3); font: 400 16px/24px var(--font-sans); color: var(--ink); cursor: pointer; padding: var(--space-3) 0; }
+.cl-check input { appearance: none; -webkit-appearance: none; flex: none; width: 20px; height: 20px; margin: 0; border: var(--border-strong) solid var(--line); background: var(--paper); display: grid; place-content: center; cursor: pointer; }
+.cl-check input:checked { background: var(--fill-strong); border-color: var(--fill-strong); }
+.cl-check input:checked::after { content: ""; width: 10px; height: 5px; border-left: 2px solid var(--on-fill-strong); border-bottom: 2px solid var(--on-fill-strong); transform: translateY(-1px) rotate(-45deg); }
+.cl-check input:disabled { border-color: var(--ink-subtle); cursor: not-allowed; }
+.cl-check__meta { margin-left: auto; font: 400 13px/20px var(--font-sans); color: var(--ink-muted); font-feature-settings: "tnum" 1; }
+
+/* Riscar o texto quando marcado: só nas etapas da rotina. */
+.cl-check--strike input:checked + .cl-check__text { text-decoration: line-through; color: var(--ink-muted); }
+
+/* Compacto: listas de opções nos painéis laterais */
+.cl-check--compact { padding: var(--space-1) 0; }
+.cl-check--compact .cl-check__text { flex: 1; }
+.cl-check--compact .cl-check__meta { font: 400 12px/16px var(--font-sans); white-space: nowrap; }
+
+/* Texto longo (termos de uso): caixa alinhada à primeira linha */
+.cl-check--top { align-items: flex-start; }
+.cl-check--top input { margin-top: 2px; }
+
+/* Lista de opções exclusivas empilhadas (ea-levels): nível do treino, modo, etc. */
+.ea-levels { display: flex; flex-direction: column; margin: 0; padding: 0; min-width: 0; border: var(--border-hairline) solid var(--line); }
+.ea-level { position: relative; display: block; border-top: var(--border-hairline) solid var(--line); cursor: pointer; }
+.ea-level:first-of-type { border-top: 0; }
+.ea-level input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.ea-level__box { display: flex; flex-direction: column; gap: 2px; padding: var(--space-3) var(--space-4); }
+.ea-level__name { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); font-weight: 600; }
+.ea-level__caption { color: var(--ink-muted); }
+.ea-level:hover .ea-level__box { background: var(--paper-sunken); }
+.ea-level input:checked + .ea-level__box { background: var(--fill-strong); color: var(--on-fill-strong); }
+.ea-level input:checked + .ea-level__box .ea-level__caption,
+.ea-level input:checked + .ea-level__box .muted { color: var(--on-fill-strong); }
+.ea-level input:checked + .ea-level__box .cl-level i { border-color: var(--on-fill-strong); }
+.ea-level input:checked + .ea-level__box .cl-level i.is-on { background: var(--on-fill-strong); }
+.ea-level input:focus-visible + .ea-level__box { outline: 2px solid var(--focus); outline-offset: -2px; }
+.ea-level input:disabled + .ea-level__box { opacity: 0.5; cursor: not-allowed; }
+
+/* TextField (cl-field). O campo ocupa a largura do contêiner; quem limita é o layout. */
+.cl-field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; margin: 0; padding: 0; border: 0; }
+.cl-field__label { padding: 0; font: 600 12px/16px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); }
+.cl-field__label-row { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-3); }
+.cl-field__input { height: 48px; padding: 0 var(--space-4); border: var(--border-hairline) solid var(--line); background: var(--paper); color: var(--ink); font: 400 16px/24px var(--font-sans); width: 100%; margin: 0; }
+.cl-field__input::placeholder { color: var(--ink-muted); }
+.cl-field__input:focus { outline: var(--border-strong) solid var(--focus); outline-offset: 2px; }
+.cl-field__input[type="number"] { font-feature-settings: "tnum" 1; }
+.cl-field__hint { font: 400 12px/16px var(--font-sans); color: var(--ink-muted); }
+.cl-field--error .cl-field__input { border-width: var(--border-strong); }
+.cl-field--error .cl-field__hint { color: var(--ink); font-weight: 600; }
+
+/* Textarea */
+textarea.cl-field__input { height: auto; min-height: 88px; padding-top: var(--space-3); padding-bottom: var(--space-3); resize: vertical; font: inherit; font-size: 16px; line-height: 24px; }
+
+/* Select com seta própria */
+.cl-select { position: relative; display: block; }
+.cl-select .cl-field__input { appearance: none; -webkit-appearance: none; padding-right: var(--space-12); cursor: pointer; }
+.cl-select > .ph { position: absolute; right: var(--space-4); top: 50%; transform: translateY(-50%); pointer-events: none; }
+
+/* Abas de modo (ea-tabs): rádio com ícone, a escolhida invertida */
+.ea-tabs { display: inline-flex; max-width: 100%; margin: 0; padding: 0; border: var(--border-hairline) solid var(--line); align-self: flex-start; }
+.ea-tab { position: relative; flex: 1 1 auto; }
+.ea-tab input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.ea-tab span { display: flex; align-items: center; justify-content: center; gap: var(--space-2); height: 44px; padding: 0 var(--space-6); border-left: var(--border-hairline) solid var(--line); background: var(--paper); color: var(--ink); font: 500 14px/20px var(--font-sans); cursor: pointer; white-space: nowrap; }
+.ea-tab:first-child span { border-left: 0; }
+.ea-tab span:hover { background: var(--paper-sunken); }
+.ea-tab input:checked + span { background: var(--fill-strong); color: var(--on-fill-strong); }
+.ea-tab input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.ea-tabs-scroll { overflow-x: auto; max-width: 100%; }
+
+@media (max-width: 720px) {
+  .ea-tabs:not(.ea-tabs--scroll) { display: flex; align-self: stretch; }
+  .ea-tab span { padding: 0 var(--space-3); }
+}
+
+/* Controle deslizante. lg: metrônomo (trilho 2px, polegar 20px, extremos embaixo).
+   sm: editor e player (trilho em --line, polegar 12px). */
+.cl-range { -webkit-appearance: none; appearance: none; width: 100%; height: 20px; margin: 0; background: transparent; cursor: pointer; }
+.cl-range:disabled { cursor: not-allowed; opacity: 0.5; }
+
+.cl-range--lg::-webkit-slider-runnable-track { height: 2px; background: var(--ink); }
+.cl-range--lg::-moz-range-track { height: 2px; background: var(--ink); }
+.cl-range--lg::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; margin-top: -9px; background: var(--fill-strong); border: 0; border-radius: 0; }
+.cl-range--lg::-moz-range-thumb { width: 20px; height: 20px; background: var(--fill-strong); border: 0; border-radius: 0; }
+.cl-range--lg:focus-visible { outline: var(--border-strong) solid var(--focus); outline-offset: 4px; }
+
+.cl-range--sm::-webkit-slider-runnable-track { height: 2px; background: var(--line); }
+.cl-range--sm::-moz-range-track { height: 2px; background: var(--line); }
+.cl-range--sm::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -5px; border: 0; border-radius: 0; background: var(--fill-strong); }
+.cl-range--sm::-moz-range-thumb { width: 12px; height: 12px; border: 0; border-radius: 0; background: var(--fill-strong); }
+.cl-range--sm:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+.mt-slider { display: flex; flex-direction: column; gap: var(--space-1); padding-top: 14px; }
+.mt-slider__ends { display: flex; justify-content: space-between; color: var(--ink-muted); }
+
+/* SegmentedControl (cl-seg): opções lado a lado, a escolhida invertida */
+.cl-seg { display: inline-flex; max-width: 100%; border: var(--border-hairline) solid var(--line); }
+.cl-seg button { height: 40px; padding: 0 var(--space-4); border: 0; border-left: var(--border-hairline) solid var(--line); background: var(--paper); color: var(--ink); font: 500 14px/20px var(--font-sans); cursor: pointer; white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); }
+.cl-seg button:first-child { border-left: 0; }
+.cl-seg button:hover { background: var(--paper-sunken); }
+.cl-seg button[aria-pressed="true"] { background: var(--fill-strong); color: var(--on-fill-strong); }
+.cl-seg button:disabled { color: var(--ink-subtle); cursor: not-allowed; }
+
+/* Tamanho pequeno (barra de reprodução, inspetor do editor) */
+.cl-seg--sm button { height: 32px; padding: 0 var(--space-3); font-size: 13px; }
+
+/* Largura toda: as opções dividem o espaço */
+.cl-seg--full { display: flex; }
+.cl-seg--full button { flex: 1; padding: 0 var(--space-2); line-height: 18px; white-space: normal; }
+
+/* Rola na horizontal no celular */
+.cl-seg-scroll { overflow-x: auto; padding: 3px 0; max-width: 100%; }
+.cl-seg-scroll .cl-seg { max-width: none; }
+
+/* Empilha no celular */
+@media (max-width: 519px) {
+  .cl-seg--stack { display: grid; width: 100%; }
+  .cl-seg--stack button { height: 48px; border-left: 0; border-top: var(--border-hairline) solid var(--line); }
+  .cl-seg--stack button:first-child { border-top: 0; }
+}
+
+/* Campo numérico com − e + (tn-stepper): afinador (Lá de referência), metrônomo */
+.tn-stepper { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; align-items: center; border: var(--border-hairline) solid var(--line); }
+.tn-stepper .cl-btn { border: 0; }
+.tn-stepper__value { display: flex; align-items: center; justify-content: center; gap: var(--space-1); height: 48px; text-align: center; font: 500 20px/24px var(--font-sans); font-variant-numeric: tabular-nums; border-left: var(--border-hairline) solid var(--line); border-right: var(--border-hairline) solid var(--line); }
+.tn-stepper__unit { color: var(--ink-muted); font-size: 14px; font-weight: 400; }
+
+/* Tag (cl-tag) */
+.cl-tag { display: inline-flex; align-items: center; height: 24px; padding: 0 var(--space-2); border: var(--border-hairline) solid var(--line); color: var(--ink); font: 600 11px/16px var(--font-sans); letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.cl-tag--solid { background: var(--fill-strong); border-color: var(--fill-strong); color: var(--on-fill-strong); }
+.cl-tag--muted { border-color: var(--line-soft); color: var(--ink-muted); }
+
+/* Chip: tag clicável, em caixa normal (ex.: acordes relacionados) */
+.cl-tag--chip { height: 32px; padding: 0 var(--space-3); font-size: 13px; text-transform: none; letter-spacing: 0; text-decoration: none; cursor: pointer; background: transparent; transition: background-color 140ms ease-out; }
+.cl-tag--chip:hover { background: var(--paper-sunken); }
+.cl-tags { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+
+/* Level (dificuldade): quadrados cheios até o nível */
+.cl-level { display: inline-flex; gap: 3px; align-items: center; }
+.cl-level i { width: 8px; height: 8px; border: var(--border-hairline) solid var(--ink); display: block; }
+.cl-level i.is-on { background: var(--ink); }
+.cl-level-label { display: inline-flex; align-items: center; gap: var(--space-2); }

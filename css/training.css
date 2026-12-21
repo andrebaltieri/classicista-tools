@@ -1,0 +1,212 @@
+/* ===== Treinos: ouvido, leitura e braço do violão ===== */
+
+/* Pergunta da rodada: título, botão de ouvir, tempo */
+.ea-ask { display: flex; flex-direction: column; gap: var(--space-6); }
+.ea-ask > h2 { margin: 0; }
+
+.ea-listen { display: flex; align-items: center; gap: var(--space-4); }
+.ea-listen__btn { display: grid; place-items: center; flex: none; width: 72px; height: 72px; padding: 0; border: 0; background: var(--fill-strong); color: var(--on-fill-strong); cursor: pointer; }
+.ea-listen__btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ea-listen__btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ea-listen__btn .ph { width: 32px; height: 32px; }
+.ea-listen__text { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-2); }
+.ea-listen__hint { margin: 0; color: var(--ink-muted); }
+
+/* Tempo para responder */
+.ea-timer { display: flex; flex-direction: column; gap: var(--space-2); }
+.ea-timer__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+.ea-timer__val { font: 500 28px/32px var(--font-sans); font-variant-numeric: tabular-nums; }
+.ea-timer__unit { font-size: 15px; color: var(--ink-muted); }
+.ea-timer__track { height: 8px; border: var(--border-hairline) solid var(--line); background: var(--paper); }
+.ea-timer__bar { height: 100%; background: var(--fill-strong); transition: width 100ms linear; }
+.ea-timer.is-stopped .ea-timer__bar { background: var(--ink-subtle); }
+.ea-timer.is-stopped .ea-timer__val { color: var(--ink-muted); }
+.ea-timer__free { display: flex; align-items: baseline; gap: var(--space-2); font-size: 28px; line-height: 32px; }
+
+/* Resultado da rodada */
+.ea-result { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: var(--space-2) var(--space-4); padding: var(--space-4); border: var(--border-strong) solid var(--ink); }
+.ea-result__icon .ph { width: 28px; height: 28px; }
+.ea-result__text { display: flex; flex-direction: column; gap: var(--space-1); }
+.ea-result__text p { margin: 0; }
+.ea-result__btns { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; }
+
+/* Dica antes de responder (ex.: “Toque na casa certa do braço.”) */
+.ea-hint { display: flex; align-items: center; gap: var(--space-2); margin: 0; color: var(--ink-muted); }
+.ea-msgs { min-height: 48px; }
+
+/* Rodapé: rodada anterior + Pular / Encerrar */
+.ea-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); padding-top: var(--space-4); border-top: var(--border-hairline) solid var(--line); }
+.ea-prev { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; }
+.ea-foot__btns { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* Histórico de rodadas */
+.ea-hist { display: flex; flex-direction: column; gap: var(--space-2); }
+.ea-hist > .label { color: var(--ink-muted); }
+.ea-hist__list { display: grid; grid-template-columns: repeat(var(--n, 20), minmax(0, 1fr)); gap: 4px; margin: 0; padding: 0; list-style: none; max-width: calc(var(--n, 20) * 26px); }
+.ea-hist__c { position: relative; display: grid; place-items: center; aspect-ratio: 1; border: var(--border-hairline) solid var(--line); background: var(--paper); }
+.ea-hist__c.is-ok { background: var(--fill-strong); border-color: var(--fill-strong); }
+.ea-hist__c.is-bad { border-color: var(--ink); }
+.ea-hist__c.is-bad .ph { width: 70%; height: 70%; }
+.ea-hist__c.is-now { border: var(--border-strong) solid var(--ink); }
+
+/* Placar */
+.ea-stats { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); margin: 0; border: var(--border-hairline) solid var(--line); }
+.ea-stats > div { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-4); border-left: var(--border-hairline) solid var(--line); }
+.ea-stats > div:first-child { border-left: 0; }
+.ea-stats dt { color: var(--ink-muted); }
+.ea-stats dd { margin: 0; font: 500 24px/28px var(--font-sans); font-variant-numeric: tabular-nums; }
+.ea-stats__of { color: var(--ink-muted); }
+
+/* Tipos incluídos no treino (acordes, escalas, figuras…) */
+.ea-types { display: flex; flex-direction: column; gap: var(--space-4); }
+.ea-group { display: flex; flex-direction: column; gap: var(--space-1); min-width: 0; margin: 0; padding: 0; border: 0; }
+.ea-group legend { padding: 0; margin-bottom: var(--space-1); color: var(--ink-muted); }
+.ea-check--all { padding-bottom: var(--space-3); border-bottom: var(--border-hairline) solid var(--line); }
+.rd-meters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-2); }
+.rd-meters .cl-check { gap: var(--space-2); }
+.rd-cats .cl-check { align-items: flex-start; flex-wrap: wrap; }
+.rd-cats .cl-check__meta { flex-basis: 100%; padding-left: 36px; margin-top: -4px; margin-left: 0; white-space: normal; }
+
+@media (max-width: 720px) {
+  .ea-listen__btn { width: 56px; height: 56px; }
+  .ea-hist__list { gap: 3px; }
+  .ea-stats > div { padding: var(--space-3); }
+  .ea-stats dd { font-size: 20px; line-height: 24px; }
+  .ea-foot { flex-direction: column; align-items: stretch; }
+  .ea-foot__btns { justify-content: space-between; }
+  .ea-foot__btns .cl-btn { padding-left: 0; padding-right: 0; }
+  .ea-result__btns { justify-content: stretch; }
+  .ea-result__btns .cl-btn { flex: 1 1 auto; justify-content: center; }
+  .rd-meters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Grade de respostas */
+.ea-answers { display: grid; gap: var(--space-2); }
+.ea-answers--note { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.ea-answers--wide { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+.rd-answers--7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.rd-answers--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.rd-answers--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* Botão de resposta */
+.ea-ans { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 72px; padding: var(--space-2); border: var(--border-hairline) solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; text-align: center; font: inherit; }
+.ea-ans:hover:not(:disabled) { border-color: var(--ink); }
+.ea-ans:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.ea-ans.is-acc { background: var(--paper-sunken); }
+.ea-ans__name { font: 500 20px/24px var(--font-display); }
+.ea-ans__alt { font: 400 13px/16px var(--font-sans); color: var(--ink-muted); font-feature-settings: "tnum" 1; }
+.ea-ans--wide { align-items: flex-start; text-align: left; padding: var(--space-3) var(--space-4); min-height: 76px; }
+.ea-ans--wide .ea-ans__name { font: 500 16px/22px var(--font-sans); padding-right: var(--space-6); }
+.ea-ans:disabled { cursor: default; }
+.ea-ans:disabled:not(.is-right):not(.is-wrong) { color: var(--ink-muted); }
+.ea-ans__mark { position: absolute; top: var(--space-3); right: var(--space-3); }
+.ea-ans.is-right { background: var(--fill-strong); border-color: var(--fill-strong); color: var(--on-fill-strong); }
+.ea-ans.is-right .ea-ans__alt { color: var(--on-fill-strong); }
+.ea-ans.is-wrong { border: var(--border-strong) solid var(--ink); }
+.ea-ans.is-wrong .ea-ans__name { text-decoration: line-through; text-decoration-thickness: 1px; }
+
+/* Respostas com glifo: dinâmica (p, mf, f) e figura rítmica */
+.rd-ans-dyn { min-height: 64px; }
+.rd-dyn-glyph { font-family: var(--font-music); font-size: 40px; line-height: 0; position: relative; top: 4px; font-feature-settings: normal; }
+.rd-ans-fig { flex-direction: row; align-items: center; justify-content: flex-start; gap: var(--space-4); }
+.rd-fig { flex: none; width: 36px; font-family: var(--font-music); font-size: 36px; line-height: 0; text-align: center; position: relative; top: 10px; font-feature-settings: normal; }
+.rd-fig__text { display: flex; flex-direction: column; gap: 2px; }
+.rd-ans-fig .ea-ans__name { padding-right: 0; }
+
+/* Partes da resposta (1 · Nota, 2 · Dinâmica) e seletor de acidente */
+.rd-parts { display: flex; flex-direction: column; gap: var(--space-6); }
+.rd-part { display: flex; flex-direction: column; gap: var(--space-3); }
+.rd-part__head { color: var(--ink-muted); }
+.rd-acc-row { display: flex; align-items: center; gap: var(--space-3); }
+.rd-acc-row > .caption { color: var(--ink-muted); }
+.rd-acc-seg button { width: 56px; padding: 0; }
+.rd-acc { font-family: var(--font-music); font-size: 30px; line-height: 0; position: relative; top: 2px; font-feature-settings: normal; }
+
+/* Pergunta da leitura: figura com a pauta + pergunta */
+.rd-staff { display: flex; flex-direction: column; align-items: center; gap: var(--space-2); margin: 0; padding: var(--space-8) var(--space-4); border: var(--border-hairline) solid var(--line); background: var(--paper); }
+.rd-staff > svg { display: block; height: clamp(170px, 26vw, 280px); width: auto; max-width: 100%; overflow: visible; }
+.rd-staff figcaption { text-align: center; color: var(--ink-muted); }
+.rd-q { margin: 0; text-align: center; }
+
+@media (max-width: 720px) {
+  .ea-answers--note { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ea-answers--wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ea-ans--wide { padding: var(--space-3); }
+  .rd-staff { padding: var(--space-6) var(--space-2); }
+  .rd-answers--7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rd-answers--2 { grid-template-columns: minmax(0, 1fr); }
+  .rd-answers--2 .ea-ans--wide { min-height: 60px; }
+}
+
+/* ===== Treino do braço do violão ===== */
+
+/* Pergunta: “Encontre Sol na 4ª corda” + pauta à direita */
+.fb-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4) var(--space-8); }
+.fb-ask__text { display: flex; flex-direction: column; gap: var(--space-1); }
+.fb-ask__text > .label { color: var(--ink-muted); }
+.fb-ask__note { margin: 0; font: 500 64px/64px var(--font-display); }
+.fb-ask__note .acc { font-size: 0.9em; }
+.fb-ask__where { color: var(--ink); white-space: nowrap; }
+.fb-ask__staff { display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); margin: 0; }
+.fb-ask__staff figcaption { color: var(--ink-muted); }
+.fb-ask__staff > svg { display: block; height: 120px; width: auto; max-width: 100%; overflow: visible; }
+
+/* Braço: horizontal (cordas em linhas, casas em colunas) */
+.fb-scroll { overflow-x: auto; }
+.fb-board { display: grid; grid-template-columns: 56px 44px var(--cols); grid-template-rows: repeat(6, 40px) 32px; min-width: 560px; }
+.fb-label, .fb-cell, .fb-num { grid-row: var(--r); grid-column: var(--c); }
+.fb-label { display: flex; align-items: center; gap: var(--space-2); padding-right: var(--space-2); font: 500 13px/16px var(--font-sans); color: var(--ink-muted); }
+.fb-label__n { display: grid; place-items: center; width: 20px; height: 20px; border: var(--border-hairline) solid var(--line); font-size: 11px; color: var(--ink); }
+.fb-label.is-target { color: var(--ink); font-weight: 600; }
+.fb-label.is-target .fb-label__n { background: var(--fill-strong); border-color: var(--fill-strong); color: var(--on-fill-strong); }
+
+.fb-cell { position: relative; display: grid; place-items: center; cursor: pointer; border-right: 2px solid var(--ink); }
+.fb-cell.fb-open { border-right: 6px solid var(--ink); }
+.fb-cell input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.fb-cell::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: var(--sw, 1px); transform: translateY(-50%); background: var(--ink); }
+.fb-s1 { --sw: 1px; } .fb-s2 { --sw: 1px; } .fb-s3 { --sw: 1.5px; } .fb-s4 { --sw: 2px; } .fb-s5 { --sw: 2.5px; } .fb-s6 { --sw: 3px; }
+
+.fb-dot { position: relative; z-index: 1; display: grid; place-items: center; width: 28px; height: 28px; border: var(--border-hairline) solid transparent; background: transparent; font: 600 10px/1 var(--font-sans); color: transparent; }
+.fb-dot__name { white-space: nowrap; }
+.fb-dot .acc { font-size: 1.3em; }
+.fb-cell:hover .fb-dot { border-color: var(--ink); background: var(--paper); }
+.fb-cell input:focus-visible + .fb-dot { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* casa marcada (errada): contorno forte com o nome da nota */
+.fb-cell input:checked + .fb-dot { border: var(--border-strong) solid var(--ink); background: var(--paper); color: var(--ink); }
+/* depois de responder: a casa certa aparece preenchida e o braço trava */
+.fb-board.is-answered .is-answer .fb-dot { border: 0; background: var(--fill-strong); color: var(--on-fill-strong); }
+.fb-board.is-answered .fb-cell { pointer-events: none; }
+
+.fb-num { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 4px; padding-top: 6px; font: 500 11px/12px var(--font-sans); color: var(--ink-muted); }
+.fb-inlay { display: flex; gap: 3px; }
+.fb-inlay i { width: 6px; height: 6px; background: var(--ink); }
+
+/* casas fora da extensão do treino ficam apagadas */
+.fb-cell.is-out { pointer-events: none; cursor: default; background: var(--paper-sunken); border-right-color: var(--ink-subtle); }
+.fb-cell.is-out::before { background: var(--ink-subtle); }
+.fb-num.is-out { color: var(--ink-subtle); }
+.fb-num.is-out .fb-inlay i { background: var(--ink-subtle); }
+
+/* celular: braço na vertical, cordas de cima para baixo como quem olha o violão de frente */
+@media (max-width: 720px) {
+  .fb-ask { align-items: flex-start; gap: var(--space-3); }
+  .fb-ask__note { font-size: 52px; line-height: 52px; }
+  .fb-ask__text { flex: none; }
+  .fb-ask__staff { flex: 1 1 100%; align-items: flex-start; min-width: 0; }
+  .fb-ask__staff figcaption { text-align: left; }
+  .fb-ask__staff > svg { height: 80px; }
+
+  .fb-scroll { overflow: visible; }
+  .fb-board { min-width: 0; grid-template-columns: repeat(6, minmax(0, 1fr)) 32px; grid-template-rows: 44px 40px var(--rows); max-width: 340px; margin: 0 auto; }
+  .fb-label, .fb-cell, .fb-num { grid-row: var(--mr); grid-column: var(--mc); }
+  .fb-label { flex-direction: column; justify-content: center; gap: 2px; padding: 0 0 var(--space-1); font-size: 11px; }
+  .fb-cell { border-right: 0; border-bottom: 2px solid var(--ink); }
+  .fb-cell.fb-open { border-right: 0; border-bottom: 6px solid var(--ink); }
+  .fb-cell.is-out { border-bottom-color: var(--ink-subtle); }
+  .fb-cell::before { left: 50%; right: auto; top: 0; bottom: 0; width: var(--sw, 1px); height: auto; transform: translateX(-50%); }
+  .fb-num { flex-direction: row-reverse; justify-content: flex-end; align-items: center; padding: 0 0 0 6px; }
+  .fb-inlay { flex-direction: column; }
+}
+
+/* sem nomes: a casa marcada e a certa aparecem, mas sem o nome da nota */
+.fb-board.no-names .fb-dot__name { visibility: hidden; }

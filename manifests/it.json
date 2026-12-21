@@ -1,0 +1,92 @@
+{
+  "id": "/",
+  "lang": "it",
+  "dir": "ltr",
+  "name": "Classicista · Strumenti",
+  "short_name": "Classicista",
+  "description": "Accordatore, metronomo, consultazioni rapide ed esercizi brevi per lo studio di ogni giorno.",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#f5efdd",
+  "theme_color": "#f5efdd",
+  "categories": [
+    "music",
+    "education",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "../assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Accordatore",
+      "description": "Accorda corda per corda con il microfono, in accordatura standard o alternativa.",
+      "url": "../tuner.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Metronomo",
+      "description": "Andamento, tempo e suddivisioni, con l'accento sul tempo forte.",
+      "url": "../metronome.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Allenamento dell'orecchio",
+      "description": "Riconosci a orecchio note, accordi e scale, contro il tempo.",
+      "url": "../ear-training.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Esercizio di lettura",
+      "description": "Leggi note, accordi, scale, ritmi e segni sul pentagramma, contro il tempo.",
+      "url": "../reading.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
+  ]
+}

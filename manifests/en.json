@@ -1,0 +1,92 @@
+{
+  "id": "/",
+  "lang": "en",
+  "dir": "ltr",
+  "name": "Classicista · Tools",
+  "short_name": "Classicista",
+  "description": "Tuner, metronome, quick references and short drills for your daily practice.",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#f5efdd",
+  "theme_color": "#f5efdd",
+  "categories": [
+    "music",
+    "education",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "../assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tuner",
+      "description": "Tune string by string with your microphone, in standard or alternate tunings.",
+      "url": "../tuner.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Metronome",
+      "description": "Tempo, time signature and subdivisions, with an accented downbeat.",
+      "url": "../metronome.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Ear training",
+      "description": "Recognize notes, chords and scales by ear, against the clock.",
+      "url": "../ear-training.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Sight-reading drill",
+      "description": "Read notes, chords, scales, rhythms and symbols on the staff, against the clock.",
+      "url": "../reading.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
+  ]
+}

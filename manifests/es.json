@@ -1,0 +1,92 @@
+{
+  "id": "/",
+  "lang": "es",
+  "dir": "ltr",
+  "name": "Classicista · Herramientas",
+  "short_name": "Classicista",
+  "description": "Afinador, metrónomo, consultas rápidas y ejercicios cortos para tu estudio diario.",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#f5efdd",
+  "theme_color": "#f5efdd",
+  "categories": [
+    "music",
+    "education",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "../assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Afinador",
+      "description": "Afina cuerda por cuerda con el micrófono, en afinación estándar o alternativa.",
+      "url": "../tuner.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Metrónomo",
+      "description": "Tempo, compás y subdivisiones, con el tiempo fuerte acentuado.",
+      "url": "../metronome.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Entrenamiento auditivo",
+      "description": "Reconoce notas, acordes y escalas de oído, contra reloj.",
+      "url": "../ear-training.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Ejercicio de lectura",
+      "description": "Lee notas, acordes, escalas, ritmos y signos en el pentagrama, contra reloj.",
+      "url": "../reading.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
+  ]
+}

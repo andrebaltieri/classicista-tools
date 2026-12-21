@@ -1,0 +1,29 @@
+/* Fontes do design system (OFL). */
+@font-face { font-family: "EB Garamond"; src: url("../assets/fonts/EBGaramond-Variable.woff2") format("woff2"); font-weight: 400 800; font-style: normal; font-display: swap; }
+@font-face { font-family: "EB Garamond"; src: url("../assets/fonts/EBGaramond-Italic-Variable.woff2") format("woff2"); font-weight: 400 800; font-style: italic; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/Inter-Variable.woff2") format("woff2"); font-weight: 100 900; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bravura"; src: url("../assets/fonts/Bravura.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Bravura Text"; src: url("../assets/fonts/BravuraText.woff2") format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Edwin"; src: url("../assets/fonts/Edwin-Bold.woff2") format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+
+/* Base global. Sem cantos arredondados, sem sombras, sem gradientes. */
+*, *::before, *::after { box-sizing: border-box; border-radius: var(--radius-none); }
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+:focus-visible { outline: var(--border-strong) solid var(--focus); outline-offset: 2px; }
+
+/* Números alinhados: Inter com algarismos de largura fixa. */
+.cl-num, .meta { font-feature-settings: "tnum" 1; }
+
+/* Utilitários */
+.muted { color: var(--ink-muted); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Acidentes (♯ ♭ ♮) em Bravura Text, alinhados ao texto.
+   Os glifos da Bravura Text são desenhados menores que as letras: ampliados para casar. */
+.acc { font-family: "Bravura Text"; font-weight: 400; font-style: normal; font-size: 1.45em; line-height: 0; vertical-align: -0.12em; margin-left: 0.02em; }
+tspan.acc { font-size: 1.45em; baseline-shift: -0.1em; vertical-align: baseline; }
+
+/* Link de texto sublinhado (ex.: “Ver todos” no cabeçalho de uma caixa) */
+.app-link { color: var(--ink); font: 500 14px/20px var(--font-sans); text-decoration: underline; text-underline-offset: 4px; }
+.app-link:hover { text-decoration-thickness: 2px; }

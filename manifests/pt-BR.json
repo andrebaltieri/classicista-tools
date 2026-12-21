@@ -1,0 +1,92 @@
+{
+  "id": "/",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "name": "Classicista · Ferramentas",
+  "short_name": "Classicista",
+  "description": "Afinador, metrônomo, consultas rápidas e treinos curtos para o dia a dia de estudo.",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#f5efdd",
+  "theme_color": "#f5efdd",
+  "categories": [
+    "music",
+    "education",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "../assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Afinador",
+      "description": "Afine corda a corda pelo microfone, em afinação padrão ou alternativa.",
+      "url": "../tuner.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Metrônomo",
+      "description": "Andamento, compasso e subdivisões, com destaque no tempo forte.",
+      "url": "../metronome.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Treino de ouvido",
+      "description": "Reconheça notas, acordes e escalas de ouvido, contra o relógio.",
+      "url": "../ear-training.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Treino de leitura",
+      "description": "Leia notas, acordes, escalas, ritmos e sinais na pauta, contra o relógio.",
+      "url": "../reading.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
+  ]
+}

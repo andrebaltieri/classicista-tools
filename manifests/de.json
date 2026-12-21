@@ -1,0 +1,92 @@
+{
+  "id": "/",
+  "lang": "de",
+  "dir": "ltr",
+  "name": "Classicista · Werkzeuge",
+  "short_name": "Classicista",
+  "description": "Stimmgerät, Metronom, schnelle Nachschlagewerke und kurze Übungen für Ihren Übealltag.",
+  "start_url": "../index.html",
+  "scope": "../",
+  "display": "standalone",
+  "background_color": "#f5efdd",
+  "theme_color": "#f5efdd",
+  "categories": [
+    "music",
+    "education",
+    "utilities"
+  ],
+  "icons": [
+    {
+      "src": "../assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "../assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Stimmgerät",
+      "description": "Stimmen Sie Saite für Saite über das Mikrofon, in Standard- oder offener Stimmung.",
+      "url": "../tuner.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Metronom",
+      "description": "Tempo, Taktart und Unterteilungen, mit betonter Eins.",
+      "url": "../metronome.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Gehörtraining",
+      "description": "Töne, Akkorde und Tonleitern nach Gehör erkennen, gegen die Uhr.",
+      "url": "../ear-training.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
+      "name": "Lesetraining",
+      "description": "Töne, Akkorde, Tonleitern, Rhythmen und Zeichen im Notensystem lesen, gegen die Uhr.",
+      "url": "../reading.html",
+      "icons": [
+        {
+          "src": "../assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png",
+          "purpose": "any"
+        }
+      ]
+    }
+  ]
+}
